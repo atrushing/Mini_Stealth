@@ -174,7 +174,9 @@ const PROBE_OPTIONS = {
                  { id: "pl", label: "ProbeLeft", img: "img/shroud_probeLeft.webp" },
                  { id: "pr", label: "ProbeRight", img: "img/shroud_probeRight.webp" }],
     sovol:      [{ id: "none", label: "None", img: "img/xcarriage_sv06_std.webp" },
-                 { id: "pl", label: "PINDA", img: "img/xcarriage_sv06_pinda.webp" }],
+                 { id: "pl", label: "ProbeLeft", img: "img/shroud_probeLeft.webp" },
+                 { id: "pr", label: "ProbeRight", img: "img/shroud_probeRight.webp" },
+                 { id: "pinda", label: "PINDA", img: "img/xcarriage_sv06_pinda.webp" }],
     prusa:      [{ id: "none", label: "None", img: "img/xcarriage_mk3s_std.webp" },
                  { id: "pl", label: "ProbeLeft", img: "img/shroud_probeLeft.webp" },
                  { id: "pr", label: "ProbeRight", img: "img/shroud_probeRight.webp" },
@@ -192,6 +194,7 @@ const PROBE_OPTIONS = {
                  { id: "beacon", label: "Beacon", img: "img/probe_generic_beacon.webp" },
                  { id: "euclid", label: "Euclid", img: "img/probe_generic_euclid.webp" },
                  { id: "diffir", label: "DiffIR", img: "img/probe_generic_diffIR.webp" },
+                 { id: "crtouch", label: "CRTouch", img: "img/probe_generic_crTouch.webp" },
                  { id: "bltouch", label: "BLTouch", img: "img/probe_generic_blTouch.webp" }],
 };
 
@@ -227,33 +230,38 @@ const DEFAULT_PREVIEW = "img/MiniStealth_complete_3010.webp";
 // 1 = compatible, 0 = incompatible
 
 const probeCompatMgn9Rigid = {
-    Std:     { omron: 1, eddy: 0, pinda: 1, micro: 1, beacon: 1, euclid: 1, diffir: 1, bltouch: 0 },
-    UHF:     { omron: 1, eddy: 0, pinda: 1, micro: 1, beacon: 1, euclid: 1, diffir: 1, bltouch: 0 },
-    Goliath: { omron: 1, eddy: 1, pinda: 1, micro: 1, beacon: 1, euclid: 1, diffir: 1, bltouch: 1 },
+    Std:     {beacon: 1, bltouch: 0, eddy: 0, diffir: 1, euclid: 1, micro: 1, omron: 1, pinda: 1},
+    UHF:     {beacon: 1, bltouch: 0, eddy: 1, diffir: 1, euclid: 1, micro: 1, omron: 1, pinda: 1},
+    Goliath: {beacon: 1, bltouch: 1, eddy: 1, diffir: 1, euclid: 1, micro: 1, omron: 1, pinda: 1},
 };
 
 const probeCompatMgn12Rigid = {
-    Std:     { omron: 1, eddy: 0, pinda: 1, micro: 1, beacon: 1, euclid: 1, diffir: 1, bltouch: 0 },
-    UHF:     { omron: 1, eddy: 0, pinda: 1, micro: 1, beacon: 1, euclid: 1, diffir: 1, bltouch: 0 },
-    Goliath: { omron: 1, eddy: 1, pinda: 1, micro: 1, beacon: 1, euclid: 1, diffir: 1, bltouch: 1 },
+    Std:     {beacon: 1, bltouch: 0, eddy: 0, diffir: 1, euclid: 1, micro: 1, omron: 0, pinda: 1},
+    UHF:     {beacon: 1, bltouch: 0, eddy: 0, diffir: 1, euclid: 1, micro: 1, omron: 1, pinda: 1},
+    Goliath: {beacon: 1, bltouch: 1, eddy: 1, diffir: 1, euclid: 1, micro: 1, omron: 1, pinda: 1},
 };
 
 const probeCompatV24 = {
-    Std:     { omron: 1, eddy: 1, pinda: 1, micro: 1, beacon: 1, euclid: 1, diffir: 1, bltouch: 1 },
-    UHF:     { omron: 1, eddy: 1, pinda: 1, micro: 1, beacon: 1, euclid: 1, diffir: 1, bltouch: 1 },
-    Goliath: { omron: 1, eddy: 1, pinda: 1, micro: 1, beacon: 1, euclid: 1, diffir: 1, bltouch: 1 },
+    Std:     {beacon: 1, bltouch: 1, eddy: 1, diffir: 1, euclid: 1, micro: 1, omron: 1, pinda: 1},
+    UHF:     {beacon: 1, bltouch: 1, eddy: 1, diffir: 1, euclid: 1, micro: 1, omron: 1, pinda: 1},
+    Goliath: {beacon: 1, bltouch: 1, eddy: 1, diffir: 1, euclid: 1, micro: 1, omron: 1, pinda: 1},
 };
 
 const probeCompatSwitchwire = {
-    Std:     { omron: 1, eddy: 1, pinda: 1, micro: 1, beacon: 1, euclid: 1, diffir: 1, bltouch: 1 },
-    UHF:     { omron: 1, eddy: 1, pinda: 1, micro: 1, beacon: 1, euclid: 1, diffir: 1, bltouch: 1 },
-    Goliath: { omron: 1, eddy: 0, pinda: 0, micro: 0, beacon: 0, euclid: 0, diffir: 0, bltouch: 0 },
+    Std:     {beacon: 1, bltouch: 1, eddy: 1, diffir: 1, euclid: 1, micro: 1, omron: 1, pinda: 1},
+    UHF:     {beacon: 1, bltouch: 1, eddy: 1, diffir: 1, euclid: 1, micro: 1, omron: 1, pinda: 1},
+    Goliath: {beacon: 0, bltouch: 0, eddy: 0, diffir: 0, euclid: 0, micro: 0, omron: 1, pinda: 0},
 };
 
 const GENERIC_XSTOP = [
     { id: "none",    label: "None",                    img: "img/xcarriage_generic_xstop_none.webp" },
     { id: "xcar",    label: "X-endstop on X-Carriage", img: "img/xcarriage_generic_xstop_xcar.webp" },
     { id: "gantry",  label: "X-endstop on Gantry",     img: "img/xcarriage_generic_xstop_gantry.webp" },
+];
+
+const BOOP_VARIANTS = [
+    { id: "pcb",   label: "PCB",   img: "img/xcarriage_micron_boop4_pcb.webp" },
+{ id: "wired", label: "Wired", img: "img/xcarriage_micron_boop4_wired.webp" }, // if you have a separate image
 ];
 
 function getCompatChart(pk, style) {
@@ -286,6 +294,7 @@ const S = {
     chainHoles: 1,      // 1 = 2-hole, 2 = 3-hole
     led: 0,
     protoVersion: 1,    // 1 = v1, 2 = v2
+    boopVariant: 1,     // 1 = PCB, 2 = Wired
 };
 
 // ---------- HELPERS ----------
@@ -553,6 +562,7 @@ function update() {
             (item) => `bracket:${item.id}`);
         } else {
             hide("sec-probebracket");
+            S.probeBracket = 0;   // clear so it doesn’t linger
         }
     } else {
         hide("sec-probe");
@@ -628,6 +638,34 @@ function update() {
         });
     } else {
         const row = $("generic-xstop-row");
+        if (row) row.remove();
+    }
+
+    // Boop Variants
+    if (pk === "micron" && style === "boop") {
+        if (S.boopVariant === 0) S.boopVariant = 1;   // default PCB
+
+        let row = $("boop-variant-row");
+        if (!row) {
+            row = document.createElement("div");
+            row.id = "boop-variant-row";
+            row.className = "options";
+            row.style.marginTop = ".5rem";
+            $("sec-carriage").appendChild(row);
+        }
+        row.innerHTML = "";
+
+        BOOP_VARIANTS.forEach((item, i) => {
+            const d = document.createElement("div");
+            d.className = "opt" + (S.boopVariant === i + 1 ? " selected" : "");
+            d.textContent = item.label;
+            d.onmouseenter = () => { if (item.img) setPreview(item.img, item.label); };
+            d.onmouseleave = () => setPreview(DEFAULT_PREVIEW, "Hover over an option to preview");
+            d.onclick = () => { S.boopVariant = i + 1; update(); };
+            row.appendChild(d);
+        });
+    } else {
+        const row = $("boop-variant-row");
         if (row) row.remove();
     }
 
@@ -752,15 +790,32 @@ function buildFileList() {
         add("X-Carriage", `Common_Parts/V0_x-carriages/V0_Gantry_NoDrop_Nut_Spacers.stl`);
     }
     else if (pk === "v24") {
+        const rail = style === "MGN12H";
         if (style === "dab") {
             add("X-Carriage", `Mini_Stealth_DAB/DAB_Mini_Stealth_v0.8.stl`);
             if (S.dabXstop === 1) add("X-Carriage", `Mini_Stealth_DAB/DAB_Mini_Stealth_Z_Stop_boss_v0.8.stl`);
             if (S.dabXstop === 2) add("X-Carriage", `Mini_Stealth_DAB/DAB_Mini_Stealth_Z_Stop_boss_X_Stop_v0.8.stl`);
             if (S.dabXstop === 3) add("X-Carriage", `Mini_Stealth_DAB/DAB_Mini_Stealth_Z_Stop_boss_GantryPod_X_Stop_v0.8.stl`);
         } else if (style === "rigid") {
+            const rail = "MGN12H";
+            const lengthFolder = (t === "Std") ? "Standard" : t;
+
             add("X-Carriage", `Common_Parts/MGN12H_Front_Rigid/${lengthFolder}/MGN12H_Front_Rigid_${t}_${probeToken}.stl`);
             add("X-Carriage", `Common_Parts/MGN12H_Front_Rigid/[a]_belt_clamp_x2.stl`);
-        } else {
+
+            // MicroProbe mount (only the combinations that exist)
+            if (probeToken === "MicroProbe") {
+                if (t === "Std") {
+                    add("X-Carriage", `Common_Parts/MGN12H_Front_Rigid/Standard/MGN12H_Front_Rigid_Std_MicroProbe_Mount.stl`);
+                } else if (t === "UHF") {
+                    add("X-Carriage", `Common_Parts/MGN12H_Front_Rigid/UHF/MGN12H_Front_Rigid_UHF_MicroProbe_Mount.stl`);
+                }
+                // Goliath MicroProbe mount is part of x-carriage – skip
+            }
+        }
+        else {
+            // Standard V2.4 carriage
+            const lengthFolder = (t === "Std") ? "Standard" : t;
             add("X-Carriage", `Common_Parts/V2.4_x-carriages/${lengthFolder}/V24_x-carriage_${t}_${probeToken}.stl`);
         }
     }
@@ -784,7 +839,11 @@ function buildFileList() {
             add("X-Carriage", `Common_Parts/Micron_x-carriages/Micron_x-carriage_MGN9C_Beacon.stl`);
             add("X-Carriage", `Common_Parts/Micron_x-carriages/Micron_Probe_Mount_Beacon.stl`);
         } else if (style === "boop") {
-            add("X-Carriage", `Common_Parts/Micron_x-carriages/Micron_Boop-beta4_Front_PCB.stl`);
+            if (S.boopVariant === 2) {
+                add("X-Carriage", `Common_Parts/Micron_x-carriages/Micron_Boop-beta4_Front_Wired.stl`);
+            } else {
+                add("X-Carriage", `Common_Parts/Micron_x-carriages/Micron_Boop-beta4_Front_PCB.stl`);
+            }
         } else {
             add("X-Carriage", `Common_Parts/Micron_x-carriages/Micron_x-carriage_MGN9C.stl`);
         }
@@ -812,6 +871,24 @@ function buildFileList() {
             add("X-Carriage", `Common_Parts/${rail}_Front_Rigid/${lengthFolder}/${rail}_Front_Rigid_${t}_${probeToken}.stl`);
             add("X-Carriage", `Common_Parts/${rail}_Front_Rigid/[a]_belt_clamp_x2.stl`);
 
+            if (probeToken === "MicroProbe") {
+                // Only these combinations exist according to your list
+                const mountMap = {
+                    // rail + length → path
+                    "MGN12C_Std": "Common_Parts/MGN12C_Front_Rigid/Standard/MGN12C_Front_Rigid_Std_MicroProbe_Mount.stl",
+                    "MGN12C_UHF": "Common_Parts/MGN12C_Front_Rigid/UHF/MGN12C_Front_Rigid_UHF_MicroProbe_Mount.stl",
+                    "MGN12H_Std": "Common_Parts/MGN12H_Front_Rigid/Standard/MGN12H_Front_Rigid_Std_MicroProbe_Mount.stl",
+                    "MGN12H_UHF": "Common_Parts/MGN12H_Front_Rigid/UHF/MGN12H_Front_Rigid_UHF_MicroProbe_Mount.stl",
+                    "MGN9C_UHF":  "Common_Parts/MGN9C_Front_Rigid/UHF/MGN9C_Front_Rigid_UHF_MicroProbe_Mount.stl",
+                    "MGN9H_UHF":  "Common_Parts/MGN9H_Front_Rigid/UHF/MGN9H_Front_Rigid_UHF_MicroProbe_Mount.stl",
+                };
+
+                const key = `${rail}_${t}`;          // e.g. MGN12H_Std
+                if (mountMap[key]) {
+                    add("X-Carriage", mountMap[key]);
+                }
+            }
+
             // X-Stop extras
             if (S.genericXstop === 2) {
                 add("X-Carriage", `Common_Parts/${rail}_Front_Rigid/${rail}_Front_Rigid_X-Stop_Mount.stl`);
@@ -820,6 +897,7 @@ function buildFileList() {
             }
         }
     }
+
     // ===== Ender-3 =====
     else if (pk === "e3") {
         if (style === "stock") {
