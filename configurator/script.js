@@ -2,6 +2,9 @@
 //  Mini Stealth Configurator – script.js
 // ============================================================
 
+// Raw GitHub base for this repo (branch: main)
+const RAW_BASE = "https://raw.githubusercontent.com/atrushing/Mini_Stealth/main/";
+
 // ---------- DATA ----------
 
 const PRINTERS = [
@@ -747,8 +750,14 @@ function buildFileList() {
     const rigid = isRigid();
     const lengthFolder = (t === "Std") ? "Standard" : t;
 
-    const files = [];
-    const add = (cat, path) => { if (path) files.push({ cat, file: path }); };
+    const files = [];           // { cat, file }
+    const stlPaths = [];        // plain paths for zip
+
+    const add = (cat, path) => {
+        if (!path) return;
+        files.push({ cat, file: path });
+        if (path.endsWith(".stl")) stlPaths.push(path);
+    };
 
     function getSafeProbeToken(preferred, length, pk, style) {
         // Only needed when length is Goliath and the printer has limited support
@@ -1101,22 +1110,17 @@ function buildFileList() {
         }
     }
 
-    // Add a helpful note
-    if (ext) {
-        const extruderUrl = `https://github.com/atrushing/Mini_Stealth/tree/main/Extruders/${ext.folder}`;
-        files.push({
-            cat: "Note",
-            file: `Check the Extruder folder for optional extras and important details: ${extruderUrl}`
-        });
-    }
+    // ===== STORE PATHS FOR ZIP / COPY =====
+    window._lastStlPaths = stlPaths;
 
     // ===== RENDER (grouped) =====
     if (files.length === 0) {
         el.classList.add("hidden");
+        updateActionButtons();
         return;
     }
 
-    // Group files by category while preserving order of first appearance
+    // Group files by category, preserve first-seen order
     const groups = {};
     const order = [];
 
@@ -1129,16 +1133,157 @@ function buildFileList() {
     });
 
     let html = "<h3>Required Files</h3>";
+
     order.forEach(cat => {
+        // Skip Note here; we add it ourselves at the end
+        if (cat === "Note") return;
+
         html += `<div class="cat">${cat}</div>`;
         groups[cat].forEach(file => {
             html += `${file}\n`;
         });
     });
 
+    // Note + slim extruder folder button
+    if (ext) {
+        const extruderUrl = `https://github.com/atrushing/Mini_Stealth/tree/main/Extruders/${encodeURIComponent(ext.folder)}`;
+        const label = ext.label;
+
+        html += `
+        <div class="cat">Note</div>
+        <div class="note-text">
+        Visit the Extruder folder for optional extras (release levers, idler arms, reverse bowden fittings, etc.) and check the readme.md for important assembly details.
+        </div>
+        <div class="note-actions">
+        <a class="folder-btn" href="${extruderUrl}" target="_blank" rel="noopener noreferrer">Open ${label} folder</a>
+        </div>
+        `;
+    }
+
     el.innerHTML = html;
     el.classList.remove("hidden");
+    updateActionButtons();
 }
+
+function isConfigComplete() {
+    // Core requirements
+    if (!S.printer || !S.extruder || !S.hotend) return false;
+
+    const pk = printerKey();
+    const style = carriageStyle();
+
+    // Carriage required when the printer has a choice
+    const carriageOpts = CARRIAGE_OPTIONS[pk] || [];
+    if (carriageOpts.length > 1 && !S.carriage) return false;
+
+    // Shroud + fan once hotend is chosen
+    if (!S.shroud) return false;
+    if (tier() !== "Goliath" && !S.fan) return false;
+
+    // Bridge once extruder is chosen
+    if (!S.bridge) return false;
+    if (BRIDGES[S.bridge - 1]?.id === "chain" && !S.chainHoles) return false;
+
+    // Optional but nice: LED
+    if (!S.led) return false;
+
+    return true;
+}
+
+function updateActionButtons() {
+    const complete = isConfigComplete();
+    ["btn-copy-list", "btn-download-all"].forEach(id => {
+        const btn = $(id);
+        if (!btn) return;
+        btn.classList.toggle("complete", complete);
+        btn.classList.toggle("incomplete", !complete);
+    });
+}
+
+async function downloadAllStls() {
+    const paths = window._lastStlPaths || [];
+    if (!paths.length) {
+        alert("No files to download. Complete a configuration first.");
+        return;
+    }
+
+    const btn = $("btn-download-all");
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Preparing zip…";
+    }
+
+    const zip = new JSZip();
+    const folder = zip.folder("MiniStealth_Files");
+    let failed = 0;
+
+    for (const path of paths) {
+        const url = RAW_BASE + path.split("/").map(encodeURIComponent).join("/");
+        try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(res.status + " " + res.statusText);
+            const blob = await res.blob();
+            // Keep relative path structure inside the zip
+            folder.file(path, blob);
+        } catch (err) {
+            console.warn("Failed:", path, err);
+            failed++;
+        }
+    }
+
+    if (btn) btn.textContent = "Building zip…";
+
+    const content = await zip.generateAsync({ type: "blob" });
+    const stamp = new Date().toISOString().slice(0, 10);
+    saveAs(content, `MiniStealth_Config_${stamp}.zip`);
+
+    if (btn) {
+        btn.disabled = false;
+        btn.textContent = failed
+        ? `Download All (.zip) — ${failed} failed`
+        : "Download All (.zip)";
+    }
+}
+
+// Wire the button once
+document.addEventListener("DOMContentLoaded", () => {
+    const btn = $("btn-download-all");
+    if (btn) btn.addEventListener("click", downloadAllStls);
+});
+
+async function copyFileList() {
+    const el = $("filelist");
+    if (!el || el.classList.contains("hidden")) {
+        alert("No file list to copy yet.");
+        return;
+    }
+
+    // Prefer plain text of the list only
+    const text = el.innerText.trim();
+
+    try {
+        await navigator.clipboard.writeText(text);
+        const btn = $("btn-copy-list");
+        if (btn) {
+            const prev = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = prev; }, 1200);
+        }
+    } catch (err) {
+        console.warn(err);
+        alert("Could not copy to clipboard.");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const copyBtn = $("btn-copy-list");
+    const dlBtn   = $("btn-download-all");
+
+    if (copyBtn) copyBtn.addEventListener("click", copyFileList);
+    if (dlBtn)   dlBtn.addEventListener("click", downloadAllStls);
+
+    updateActionButtons();
+});
 
 // ---------- INIT ----------
 function init() {
