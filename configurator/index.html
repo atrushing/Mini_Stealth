@@ -8,12 +8,12 @@
   :root {
     --bg: #1a1a2e;
     --surface: #16213e;
-    --card: #0f3460;
-    --card-hover: #1a4a7a;
+    --card: #0f3460;             /* blue */
+    --card-hover: #1a4a7a;       /* blue */
     --card-selected: #c1e9454d;  /* green */
     --text: #eaeaea;
     --text-muted: #a0a0b0;
-    --accent: #c1e945a1;  /* green */
+    --accent: #c1e945a1;         /* green */
     --border: #2a2a4a;
     --file-bg: #0a0a1a;
     --file-text: #7ec8e3;
@@ -78,6 +78,8 @@
     padding: .8rem;
     text-align: center;
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
   }
   #preview-img {
     width: 100%;
@@ -86,6 +88,68 @@
     border-radius: 4px;
   }
   #preview-label { margin-top: .5rem; font-size: .8rem; color: var(--text-muted); }
+
+  .repo-link {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+  }
+
+  .repo-link a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .repo-link a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .donate-box {
+    margin-top: auto;          /* pushes toward bottom of sticky panel */
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .donate-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+  }
+
+  .donate-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .donate-btn {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .donate-btn.paypal {
+    background: #0070ba;       /* PayPal blue */
+  }
+
+  .donate-btn.paypal:hover {
+    background: #005ea6;
+  }
+
+  .donate-btn.kofi {
+    background: #ff5e5b;       /* Ko-fi coral */
+  }
+
+  .donate-btn.kofi:hover {
+    background: #e14b48;
+  }
 
   .actions {
     display: flex;
@@ -152,13 +216,13 @@
     border-radius: 4px;
     text-decoration: none;
     color: #fff;
-    background: #3b82f6;
+    background: #0f3460; /* #3b82f6; */
     border: none;
     font-weight: 500;
   }
 
 .folder-btn:hover {
-  background: #2563eb;
+  background: #1a4a7a; /* #2563eb; */
 }
 
   /* File list output */
@@ -177,6 +241,26 @@
   }
   #filelist h3 { color: var(--text); margin-bottom: .6rem; font-family: inherit; font-size: .95rem; }
   #filelist .cat { color: #f0c040; font-weight: bold; }
+  #filelist .note-block {
+    white-space: normal;
+    margin-top: 0.75rem;
+  }
+  #filelist .note-block .cat {
+    margin: 0 0 0.25rem 0;
+  }
+  #filelist .note-text {
+    margin: 0 0 0.4rem 0;
+    padding: 0;
+    line-height: 1.35;
+    opacity: 0.9;
+    white-space: normal;
+  }
+  #filelist .note-actions {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+  }
 
   @media (max-width: 768px) {
     body { flex-direction: column; }
@@ -263,8 +347,6 @@
     </div>
   </div>
 
-<div id="filelist" class="hidden"></div>
-
   <!-- File List Output -->
   <div id="filelist" class="hidden"></div>
 </div>
@@ -273,6 +355,32 @@
 <div id="preview-panel">
   <img id="preview-img" src="" alt="" style="display:none">
   <p id="preview-label">Hover over an option<br>to preview</p>
+
+  <p class="repo-link">
+    <a href="https://github.com/atrushing/Mini_Stealth" target="_blank" rel="noopener noreferrer">
+      📂 Mini_Stealth repository
+    </a>
+  </p>
+
+  <div class="donate-box">
+    <p class="donate-label">Support this project</p>
+    <div class="donate-links">
+      <a class="donate-btn paypal"
+         href="https://paypal.me/atrushing"
+         target="_blank"
+         rel="noopener noreferrer">
+        PayPal
+      </a>
+
+      <a class="donate-btn kofi"
+         href="https://ko-fi.com/atrushing"
+         target="_blank"
+         rel="noopener noreferrer">
+        Ko-fi
+      </a>
+
+    </div>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>

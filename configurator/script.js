@@ -1149,15 +1149,11 @@ function buildFileList() {
         const extruderUrl = `https://github.com/atrushing/Mini_Stealth/tree/main/Extruders/${encodeURIComponent(ext.folder)}`;
         const label = ext.label;
 
-        html += `
-        <div class="cat">Note</div>
-        <div class="note-text">
-        Visit the Extruder folder for optional extras (release levers, idler arms, reverse bowden fittings, etc.) and check the readme.md for important assembly details.
-        </div>
-        <div class="note-actions">
-        <a class="folder-btn" href="${extruderUrl}" target="_blank" rel="noopener noreferrer">Open ${label} folder</a>
-        </div>
-        `;
+        html += `<div class="note-block">`;
+        html += `<div class="cat">Note</div>`;
+        html += `<div class="note-text">Visit the Extruder folder for optional extras (release levers, idler arms, reverse bowden fittings, etc.) and check the readme.md for important assembly details.</div>`;
+        html += `<div class="note-actions"><a class="folder-btn" href="${extruderUrl}" target="_blank" rel="noopener noreferrer">📁 ${label} 📁</a></div>`;
+        html += `</div>`;
     }
 
     el.innerHTML = html;

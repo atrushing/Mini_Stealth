@@ -56,5 +56,3 @@ This version of DAB is a drop-in replacement for the Stealthburner x-frame piece
 This version of DAB fits a Stealthburner onto a Switchwire. It is printed in two parts and assembled with three M2x10 self tapping screws.
 
 ![Switchwire Stealthburner](Pictures/Stealthburner_Switchwire_DAB.png) 
-
-This is still in Beta and I would appreciate any feedback. I am active on [TeamFDM.com](https://www.teamfdm.com/files/file/760-mini-stealth-dab-beta-release/) and will also keep an eye on any issues posted here.

@@ -22,12 +22,6 @@ With the front-mounted linear rails, there is room to install a Beacon3D probe o
 ![Beacon Probe Mount](Beacon_Probe_Mount.png)
 ![Biqu MicroProbe Mount](Biqu_MicroProbe_Mount.png)
 
-## Ender 6 Installation
-
-The Ender 6 mount has been improved and should fit most of the extruder options except the Orbiter 1.5 and Galileo SA.
-
-![Ender 6 Mount](Ender_6_Mounting_Adapter.png)
-
 ## Side-Mount Probe Offsets
 
 |          | BL-Touch | CR-Touch | PINDA | Diff IR | MicroProbe | BTT Eddy |

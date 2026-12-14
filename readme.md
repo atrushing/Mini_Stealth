@@ -4,11 +4,13 @@
 
 This is the Version 2 release of the Mini Stealth toolhead. It is about 5/8 the size of the official Stealthburner and weighs considerably less. It uses a pair of 4010 blowers for part cooling and a 3010/2510 fan for the hotend. The blowers use glued in [air guides](https://www.teamfdm.com/forums/topic/1886-vorpal-180-a-printed-printer/?do=findComment&comment=13431&_rid=1756) to increase airflow by [about 20%](https://www.teamfdm.com/forums/topic/1886-vorpal-180-a-printed-printer/?do=findComment&comment=13566&_rid=1756) compared to the Mini Stealth v1. This toolhead was entirely designed in ![Blender](blender_icon_16x16.png) Blender and I only have mesh files available.
 
+**There is a configurator online [here](https://atrushing.github.io/Mini_Stealth/configurator/) which can help you define each of the required components and download them all as a .zip file.**
+
 The new design mounts the extruder and hotend to a *[core piece](https://www.teamfdm.com/forums/topic/1886-vorpal-180-a-printed-printer/?do=findComment&comment=15428&_rid=1756)* and mounts the blowers, hotend fan and LEDs into the *shroud* that slides onto the core. This makes assembly and maintenance much easier and the extruder can be fully removed while the core remains installed on the printer. There are fourteen extruders supported by the Mini Stealth.
 
-| Orbiter 1.5    | Orbiter 2.0                         | Sherpa Mini   | LGX Lite | VzHextrudort |
-| -------------- | ----------------------------------- | ------------- | -------- | ------------ |
-| WristWatch BMG | WristWatch G2SA                     | Sherpa Micro¹ | HGX Lite | Galileo2 SA  |
+| Orbiter 1.5    | Orbiter 2.0                         | Sherpa Mini   | LGX Lite | VzHextrudort      |
+| -------------- | ----------------------------------- | ------------- | -------- | ----------------- |
+| WristWatch BMG | WristWatch G2SA                     | Sherpa Micro¹ | HGX Lite | Galileo2 SA       |
 | Hummingbird    | ProtoXtruder <small>(v1&v2)</small> | Creality K1   |          | WristWatch Orb2.x |
 
 ¹ <small>There is also a mirrored version of the Sherpa Micro that adds a filament release lever on the left side</small>
@@ -23,9 +25,9 @@ There are currently 25 different hotends supported by this toolhead. The cores f
 |                         | Triangle Labs CHCB-V V6DM     |                      |                   |
 |                         | DropEffect neXtG UHF          |                      |                   |
 |                         |                               |                      |                   |
-| Phaetus Dragonfly BMO   | Revo Voron                    | Bambu Lab X1         |  Creality K1      |
+| Phaetus Dragonfly BMO   | Revo Voron                    | Bambu Lab X1         | Creality K1       |
 | Phaetus Dragonfly BMS7  | E3D V6 compatible²            | Creality Spider Pro  |                   |
-| Phaetus Dragonfly BMS6  | Triangle Labs TCHC TD6S       |    Ancufy CHC-V6    |Dropeffect XG |
+| Phaetus Dragonfly BMS6  | Triangle Labs TCHC TD6S       | Ancufy CHC-V6        | Dropeffect XG     |
 
 ² <small>E3D V6 compatible hotends fit into UHF shrouds and require a clamp secured with 2x M3x10 screws.</small>
 
@@ -88,9 +90,7 @@ There are spring clips built into the shroud to hold the 2510 fan in place. They
 
 I still need to work up new assembly instructions for this v2 toolhead. For supporting these designs, I am most active over on [TeamFDM.com](https://www.teamfdm.com/profile/1756-atrushing/content/?type=downloads_file&change_section=1) and will be happy to [answer questions](https://www.teamfdm.com/forums/topic/3433-mini-stealth-v2-is-available) there. The Mini Stealth files available on TeamFDM are of the version 1 release, while the current v2 files are all here.
 
-I started working on a [configurator](https://atrushing.github.io/Sidewinder-Switchwire/) for this toolhead but I still have a lot to learn about JavaScript. If anyone would like to help with this, please drop me a message on [TeamFDM](https://www.teamfdm.com/profile/1756-atrushing/).
-
-If you would like to support the development of these mods I would be very grateful. [<img src="paypal.me.png">](https://paypal.me/atrushing)
+If you would like to support the development of these mods I would be very grateful. [<img src="paypal.me.png">](https://paypal.me/atrushing) [<img src="KoFi_.webp">](https://ko-fi.com/atrushing)
 
 ### - - Changelog - -
 
@@ -254,11 +254,11 @@ If you would like to support the development of these mods I would be very grate
 - The UHF shrouds have been re-worked to put the 4010 blowers lower, matching the standard shrouds.
 
 - New probe mounting side brackets have been added that fit the Differential IR shrouds. Thanks to @Titus A Duxass for the concept!
-  
+
   - Biqu MicroProbe
-  
+
   - PINDA
-  
+
   - BL-Touch
 
 - I have added Knomi2 shrouds that should also fit the Mellow Fly-Halo display.
