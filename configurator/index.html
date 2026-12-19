@@ -268,6 +268,19 @@
       body { flex-direction: column; }
       #preview-panel { position: static; width: 100%; min-height: auto; }
     }
+
+    .visit-count {
+      margin-top: 0.75rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      opacity: 0.35;
+      /* text-align: center; */
+      user-select: none;
+    }
+
+    .visit-count:hover {
+      opacity: 0.7;
+    }
   </style>
 </head>
 <body>
@@ -351,6 +364,7 @@
 
   <!-- File List Output -->
   <div id="filelist" class="hidden"></div>
+  <div id="visit-count" class="visit-count" title="Page views"></div>
 </div>
 
 <!-- Preview Panel -->

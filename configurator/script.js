@@ -1241,6 +1241,24 @@ async function downloadAllStls() {
     }
 }
 
+(async function trackVisit() {
+    const el = document.getElementById("visit-count");
+    if (!el) return;
+
+    // Use your own namespace/key so it stays unique to this site
+    const key = "atrushing-ministealth-configurator";
+    const url = `https://countapi.mileshilliard.com/api/v1/hit/${key}`;
+    // const url = `https://api.countapi.xyz/hit/github.io/${key}`;
+
+    try {
+        const res = await fetch(url);
+        const data = await res.json();
+        el.textContent = data.value ? `${data.value}` : "";
+    } catch {
+        el.textContent = "";
+    }
+})();
+
 // Wire the button once
 document.addEventListener("DOMContentLoaded", () => {
     const btn = $("btn-download-all");
